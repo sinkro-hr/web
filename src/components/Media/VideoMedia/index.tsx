@@ -1,6 +1,6 @@
 'use client'
 
-import { cn } from '@/utilities/ui'
+import clsx from 'clsx'
 import React, { useEffect, useRef } from 'react'
 
 import type { Props as MediaProps } from '../types'
@@ -29,7 +29,7 @@ export const VideoMedia: React.FC<MediaProps> = (props) => {
     return (
       <video
         autoPlay
-        className={cn(videoClassName)}
+        className={clsx(videoClassName)}
         controls={false}
         loop
         muted

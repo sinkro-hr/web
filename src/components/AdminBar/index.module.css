@@ -1,0 +1,18 @@
+.bar {
+  padding-block: var(--sinkro-space-2);
+  background: var(--sinkro-color-ink);
+  color: var(--sinkro-color-on-deep);
+}
+
+.bar a,
+.bar button {
+  color: inherit;
+}
+
+.hidden {
+  display: none;
+}
+
+.inner {
+  padding-block: var(--sinkro-space-2);
+}

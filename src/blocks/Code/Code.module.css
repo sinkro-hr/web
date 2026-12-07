@@ -1,0 +1,29 @@
+.pre {
+  margin: 0;
+  padding: var(--sinkro-space-4);
+  overflow-x: auto;
+  background: var(--sinkro-color-ink);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.line {
+  display: table-row;
+}
+
+.lineNumber {
+  display: table-cell;
+  text-align: right;
+  user-select: none;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.lineContent {
+  display: table-cell;
+  padding-left: var(--sinkro-space-4);
+}
+
+.copy {
+  display: flex;
+  justify-content: flex-end;
+}

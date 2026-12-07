@@ -1,12 +1,12 @@
-// Keep these in sync with the CSS variables in your tailwind configuration
+// Mantine's default breakpoints in px (theme.breakpoints, which are em-based: 36em = 576px).
+// Used for the `sizes` attribute of responsive images in components/Media/ImageMedia.
 
 export const cssVariables = {
   breakpoints: {
-    '3xl': 1920,
-    '2xl': 1536,
-    xl: 1280,
-    lg: 1024,
-    md: 768,
-    sm: 640,
+    xl: 1408,
+    lg: 1200,
+    md: 992,
+    sm: 768,
+    xs: 576,
   },
 }

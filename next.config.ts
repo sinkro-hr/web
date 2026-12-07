@@ -44,6 +44,9 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
+  experimental: {
+    optimizePackageImports: ['@mantine/core', '@mantine/hooks'],
+  },
   reactStrictMode: true,
   redirects,
   turbopack: {

@@ -1,0 +1,4 @@
+.header {
+  background: var(--sinkro-color-surface);
+  border-bottom: 1px solid var(--sinkro-color-line);
+}

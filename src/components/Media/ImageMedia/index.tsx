@@ -2,7 +2,7 @@
 
 import type { StaticImageData } from 'next/image'
 
-import { cn } from '@/utilities/ui'
+import clsx from 'clsx'
 import NextImage from 'next/image'
 import React from 'react'
 
@@ -85,10 +85,10 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
         .join(', ')
 
   return (
-    <picture className={cn(pictureClassName)}>
+    <picture className={clsx(pictureClassName)}>
       <NextImage
         alt={alt || ''}
-        className={cn(imgClassName)}
+        className={clsx(imgClassName)}
         fill={fill}
         height={!fill ? height : undefined}
         placeholder="blur"

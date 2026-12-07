@@ -1,32 +1,34 @@
 'use client'
-import { Button } from '@/components/ui/button'
+import { Button } from '@mantine/core'
 import { CopyIcon } from '@payloadcms/ui/icons/Copy'
 import { useState } from 'react'
 
+import classes from './Code.module.css'
+
 export function CopyButton({ code }: { code: string }) {
-  const [text, setText] = useState('Copy')
+  const [text, setText] = useState('Kopiraj')
 
   function updateCopyStatus() {
-    if (text === 'Copy') {
-      setText(() => 'Copied!')
+    if (text === 'Kopiraj') {
+      setText(() => 'Kopirano')
       setTimeout(() => {
-        setText(() => 'Copy')
+        setText(() => 'Kopiraj')
       }, 1000)
     }
   }
 
   return (
-    <div className="flex justify-end align-middle">
+    <div className={classes.copy}>
       <Button
-        className="flex gap-1"
-        variant={'secondary'}
         onClick={async () => {
           await navigator.clipboard.writeText(code)
           updateCopyStatus()
         }}
+        rightSection={<CopyIcon />}
+        size="xs"
+        variant="default"
       >
-        <p>{text}</p>
-        <CopyIcon />
+        {text}
       </Button>
     </div>
   )

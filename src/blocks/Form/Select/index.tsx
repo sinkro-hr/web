@@ -1,18 +1,10 @@
+import { Select as MantineSelect } from '@mantine/core'
 import type { SelectField } from '@payloadcms/plugin-form-builder/types'
-import type { Control, FieldErrorsImpl } from 'react-hook-form'
-
-import { Label } from '@/components/ui/label'
-import {
-  Select as SelectComponent,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import React from 'react'
+import type { Control, FieldErrorsImpl } from 'react-hook-form'
 import { Controller } from 'react-hook-form'
 
-import { Error } from '../Error'
+import { fieldError } from '../Error'
 import { Width } from '../Width'
 
 export const Select: React.FC<
@@ -20,44 +12,29 @@ export const Select: React.FC<
     control: Control
     errors: Partial<FieldErrorsImpl>
   }
-> = ({ name, control, errors, label, options, required, width, defaultValue }) => {
+> = ({ name, control, errors, label, options, defaultValue, required, width }) => {
   return (
     <Width width={width}>
-      <Label htmlFor={name}>
-        {label}
-        {required && (
-          <span className="required">
-            * <span className="sr-only">(required)</span>
-          </span>
-        )}
-      </Label>
       <Controller
         control={control}
         defaultValue={defaultValue}
         name={name}
-        render={({ field: { onChange, value } }) => {
-          const controlledValue = options.find((t) => t.value === value)
-
-          return (
-            <SelectComponent onValueChange={(val) => onChange(val)} value={controlledValue?.value}>
-              <SelectTrigger className="w-full" id={name}>
-                <SelectValue placeholder={label} />
-              </SelectTrigger>
-              <SelectContent>
-                {options.map(({ label, value }) => {
-                  return (
-                    <SelectItem key={value} value={value}>
-                      {label}
-                    </SelectItem>
-                  )
-                })}
-              </SelectContent>
-            </SelectComponent>
-          )
-        }}
+        render={({ field: { onBlur, onChange, value } }) => (
+          <MantineSelect
+            data={options}
+            error={fieldError(errors, name)}
+            id={name}
+            label={label}
+            onBlur={onBlur}
+            onChange={(val) => onChange(val ?? '')}
+            placeholder={label}
+            searchable
+            value={value || null}
+            withAsterisk={!!required}
+          />
+        )}
         rules={{ required }}
       />
-      {errors[name] && <Error name={name} />}
     </Width>
   )
 }

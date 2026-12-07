@@ -1,12 +1,14 @@
+import { Container } from '@mantine/core'
+import clsx from 'clsx'
 import type { StaticImageData } from 'next/image'
-
-import { cn } from '@/utilities/ui'
 import React from 'react'
-import RichText from '@/components/RichText'
 
 import type { MediaBlock as MediaBlockProps } from '@/payload-types'
 
-import { Media } from '../../components/Media'
+import { Media } from '@/components/Media'
+import RichText from '@/components/RichText'
+
+import classes from './Component.module.css'
 
 type Props = MediaBlockProps & {
   breakout?: boolean
@@ -26,42 +28,27 @@ export const MediaBlock: React.FC<Props> = (props) => {
     imgClassName,
     media,
     staticImage,
-    disableInnerContainer,
   } = props
 
   let caption
   if (media && typeof media === 'object') caption = media.caption
 
-  return (
-    <div
-      className={cn(
-        '',
-        {
-          container: enableGutter,
-        },
-        className,
-      )}
-    >
+  const content = (
+    <figure className={clsx(classes.figure, className)}>
       {(media || staticImage) && (
         <Media
-          imgClassName={cn('border border-border rounded-[0.8rem]', imgClassName)}
+          imgClassName={clsx(classes.image, imgClassName)}
           resource={media}
           src={staticImage}
         />
       )}
       {caption && (
-        <div
-          className={cn(
-            'mt-6',
-            {
-              container: !disableInnerContainer,
-            },
-            captionClassName,
-          )}
-        >
+        <figcaption className={clsx(classes.caption, captionClassName)}>
           <RichText data={caption} enableGutter={false} />
-        </div>
+        </figcaption>
       )}
-    </div>
+    </figure>
   )
+
+  return enableGutter ? <Container size="xl">{content}</Container> : content
 }

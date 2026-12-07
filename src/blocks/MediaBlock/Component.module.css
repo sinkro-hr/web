@@ -1,0 +1,15 @@
+.figure {
+  margin: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sinkro-color-line);
+}
+
+.caption {
+  margin-top: var(--sinkro-space-3);
+  color: var(--sinkro-color-ink-muted);
+}

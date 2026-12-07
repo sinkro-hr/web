@@ -2,13 +2,15 @@
 
 import type { PayloadAdminBarProps, PayloadMeUser } from '@payloadcms/admin-bar'
 
-import { cn } from '@/utilities/ui'
+import { Container } from '@mantine/core'
+import clsx from 'clsx'
 import { useSelectedLayoutSegments } from 'next/navigation'
 import { PayloadAdminBar } from '@payloadcms/admin-bar'
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 import './index.scss'
+import classes from './index.module.css'
 
 import { getClientSideURL } from '@/utilities/getURL'
 
@@ -48,20 +50,12 @@ export const AdminBar: React.FC<{
 
   return (
     <div
-      className={cn(baseClass, 'py-2 bg-black text-white', {
-        block: show,
-        hidden: !show,
-      })}
+      className={clsx(baseClass, classes.bar, !show && classes.hidden)}
     >
-      <div className="container">
+      <Container size="xl">
         <PayloadAdminBar
           {...adminBarProps}
-          className="py-2 text-white"
-          classNames={{
-            controls: 'font-medium text-white',
-            logo: 'text-white',
-            user: 'text-white',
-          }}
+          className={classes.inner}
           cmsURL={getClientSideURL()}
           collectionSlug={collection}
           collectionLabels={{
@@ -83,7 +77,7 @@ export const AdminBar: React.FC<{
             zIndex: 'unset',
           }}
         />
-      </div>
+      </Container>
     </div>
   )
 }

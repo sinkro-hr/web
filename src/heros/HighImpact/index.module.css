@@ -1,0 +1,35 @@
+/* Text sits on a blue-deep band over the photo, never directly on a busy image. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 70vh;
+  overflow: hidden;
+  background: var(--sinkro-color-blue-deep);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  padding-block: var(--sinkro-space-7);
+}
+
+.text {
+  max-width: 36rem;
+  padding: var(--sinkro-space-5);
+  background: var(--sinkro-color-blue-deep);
+  color: var(--sinkro-color-on-deep);
+}
+
+.text :where(h1, h2, h3, p, a) {
+  color: inherit;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+}

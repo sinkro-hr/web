@@ -1,12 +1,16 @@
-import { Button, type ButtonProps } from '@/components/ui/button'
-import { cn } from '@/utilities/ui'
+'use client'
+
+// Client component: Mantine's polymorphic `component={Link}` passes a function prop, which can't
+// cross the server/client boundary.
+import { Anchor, Button, type ButtonProps } from '@mantine/core'
 import Link from 'next/link'
 import React from 'react'
 
 import type { Page, Post } from '@/payload-types'
 
 type CMSLinkType = {
-  appearance?: 'inline' | ButtonProps['variant']
+  /** `inline` and `link` render a text link; `default` and `outline` render a Mantine Button. */
+  appearance?: 'inline' | 'link' | 'default' | 'outline' | null
   children?: React.ReactNode
   className?: string
   label?: string | null
@@ -21,17 +25,8 @@ type CMSLinkType = {
 }
 
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
-  const {
-    type,
-    appearance = 'inline',
-    children,
-    className,
-    label,
-    newTab,
-    reference,
-    size: sizeFromProps,
-    url,
-  } = props
+  const { type, appearance = 'inline', children, className, label, newTab, reference, size, url } =
+    props
 
   const href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
@@ -42,25 +37,32 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
 
   if (!href) return null
 
-  const size = appearance === 'link' ? 'clear' : sizeFromProps
   const newTabProps = newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}
+  const content = (
+    <>
+      {label && label}
+      {children && children}
+    </>
+  )
 
-  /* Ensure we don't break any styles set by richText */
-  if (appearance === 'inline') {
+  if (appearance === 'inline' || appearance === 'link') {
     return (
-      <Link className={cn(className)} href={href || url || ''} {...newTabProps}>
-        {label && label}
-        {children && children}
-      </Link>
+      <Anchor className={className} component={Link} href={href} {...newTabProps}>
+        {content}
+      </Anchor>
     )
   }
 
   return (
-    <Button asChild className={className} size={size} variant={appearance}>
-      <Link className={cn(className)} href={href || url || ''} {...newTabProps}>
-        {label && label}
-        {children && children}
-      </Link>
+    <Button
+      className={className}
+      component={Link}
+      href={href}
+      size={size ?? undefined}
+      variant={appearance === 'outline' ? 'outline' : 'filled'}
+      {...newTabProps}
+    >
+      {content}
     </Button>
   )
 }

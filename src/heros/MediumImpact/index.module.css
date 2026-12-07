@@ -1,0 +1,23 @@
+.hero {
+  padding-top: var(--sinkro-space-7);
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+}
+
+.media {
+  margin-top: var(--sinkro-space-6);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: var(--sinkro-space-3);
+  color: var(--sinkro-color-ink-muted);
+}

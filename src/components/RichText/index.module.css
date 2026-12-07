@@ -1,0 +1,11 @@
+.root > :first-child {
+  margin-top: 0;
+}
+
+.root > :last-child {
+  margin-bottom: 0;
+}
+
+.block {
+  margin-block: var(--sinkro-space-5);
+}

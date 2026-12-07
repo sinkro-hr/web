@@ -31,16 +31,8 @@ const getPagesSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const defaultSitemap = [
-      {
-        loc: `${SITE_URL}/search`,
-        lastmod: dateFallback,
-      },
-      {
-        loc: `${SITE_URL}/posts`,
-        lastmod: dateFallback,
-      },
-    ]
+    // The template listed /search and /posts here; both routes were removed.
+    const defaultSitemap: { loc: string; lastmod: string }[] = []
 
     const sitemap = results.docs
       ? results.docs

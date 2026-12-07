@@ -1,4 +1,3 @@
-import clsx from 'clsx'
 import React from 'react'
 
 interface Props {
@@ -7,23 +6,22 @@ interface Props {
   priority?: 'auto' | 'high' | 'low'
 }
 
+/** The Sinkro primary logo (blue mark, black wordmark), from the design system's Logos group. */
 export const Logo = (props: Props) => {
-  const { loading: loadingFromProps, priority: priorityFromProps, className } = props
-
-  const loading = loadingFromProps || 'lazy'
-  const priority = priorityFromProps || 'low'
+  const { className, loading = 'lazy', priority = 'low' } = props
 
   return (
-    /* eslint-disable @next/next/no-img-element */
+    /* eslint-disable-next-line @next/next/no-img-element */
     <img
-      alt="Payload Logo"
-      width={193}
-      height={34}
-      loading={loading}
-      fetchPriority={priority}
+      alt="Sinkro"
+      className={className}
       decoding="async"
-      className={clsx('max-w-[9.375rem] w-full h-[34px]', className)}
-      src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-logo-light.svg"
+      fetchPriority={priority}
+      height={30}
+      loading={loading}
+      src="/brand/sinkro-logo.svg"
+      style={{ display: 'block', height: 30, width: 'auto' }}
+      width={159}
     />
   )
 }

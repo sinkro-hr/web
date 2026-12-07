@@ -1,3 +1,4 @@
+import { Container } from '@mantine/core'
 import React from 'react'
 
 import type { Page } from '@/payload-types'
@@ -16,10 +17,10 @@ type LowImpactHeroType =
 
 export const LowImpactHero: React.FC<LowImpactHeroType> = ({ children, richText }) => {
   return (
-    <div className="container mt-16">
-      <div className="max-w-[48rem]">
+    <Container pt="xl" size="xl">
+      <div style={{ maxWidth: '48rem' }}>
         {children || (richText && <RichText data={richText} enableGutter={false} />)}
       </div>
-    </div>
+    </Container>
   )
 }

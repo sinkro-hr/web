@@ -1,15 +1,7 @@
-'use client'
+import type { FieldErrorsImpl } from 'react-hook-form'
 
-import * as React from 'react'
-import { useFormContext } from 'react-hook-form'
-
-export const Error = ({ name }: { name: string }) => {
-  const {
-    formState: { errors },
-  } = useFormContext()
-  return (
-    <div className="mt-2 text-red-500 text-sm">
-      {(errors[name]?.message as string) || 'This field is required'}
-    </div>
-  )
+/** The error text for a form field, or undefined when the field is valid. */
+export const fieldError = (errors: Partial<FieldErrorsImpl>, name: string): string | undefined => {
+  if (!errors[name]) return undefined
+  return (errors[name]?.message as string) || 'Ovo polje je obavezno.'
 }

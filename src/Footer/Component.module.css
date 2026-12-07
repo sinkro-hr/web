@@ -1,0 +1,4 @@
+.footer {
+  background: var(--sinkro-color-surface-100);
+  border-top: 1px solid var(--sinkro-color-line);
+}
