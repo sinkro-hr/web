@@ -31,6 +31,20 @@ Copy `.env.example` to `.env`. Required: `DATABASE_URL` (must be a `postgresql:/
 
 - **No Vercel-only APIs.** The app must run on any Node host (see `Dockerfile`), so do not add code or dependencies that only work on Vercel. That includes `@vercel/*` packages (`@vercel/blob`, `@vercel/kv`, `@vercel/postgres`, `@vercel/functions`, `@vercel/edge-config`), Vercel-specific Payload adapters (`@payloadcms/db-vercel-postgres`, `@payloadcms/storage-vercel-blob`), and `vercel.json` features such as Vercel Cron. Use portable equivalents instead: `@payloadcms/db-postgres`, an S3-compatible storage adapter, and the Payload jobs queue authorized with `CRON_SECRET`. The existing `VERCEL_PROJECT_PRODUCTION_URL` reads are template leftovers that fall back to `NEXT_PUBLIC_SERVER_URL`. Do not add new reads of `VERCEL_*` env vars.
 
+## Building frontend pages
+
+- **Editor-controlled content lives in Payload, never in route files.** A new homepage or content-page section is a block: `src/blocks/<Name>/config.ts` + `Component.tsx`, registered in the collection's `layout` field *and* in `RenderBlocks.tsx`, then `pnpm generate:types`. Route files only fetch and compose.
+- **Every public route that renders Payload data must:**
+  - fetch with the Local API, `overrideAccess: false`, and `draft` from `draftMode()`
+  - render `<LivePreviewListener />` when draft mode is on, if the collection has live preview
+  - get its metadata from `generateMeta`
+  - be revalidated by an `afterChange`/`afterDelete` hook on its collection (see `src/collections/Pages/hooks/revalidatePage.ts`)
+- **Type from `src/payload-types.ts`, and treat optional fields as `T | null | undefined`.** Payload returns `null`, not `undefined`, and relationships can be an ID or an object depending on `depth`: check `typeof x === 'object'` before reading them.
+- **Reuse the existing renderers:** `RichText` for Lexical fields, `Media` for uploads, `CMSLink` for link fields. Don't render these by hand.
+- **Schema changes:** run `pnpm generate:types` after any collection, field or block change, and `pnpm payload migrate:create` before deploying, because production doesn't use push mode.
+- **Admin vs site:** custom admin components (under `admin.components`) use `@payloadcms/ui` and SCSS, never Mantine. After adding one, run `pnpm generate:importmap`.
+- **Text that editors or translators touch is a field, not a string literal.** Mark it `localized: true` once localization is on.
+
 ## Architecture
 
 - **`src/payload.config.ts`** is the CMS root: collections (`Pages`, `Posts`, `Media`, `Categories`, `Users`), globals (`Header`, `Footer`), the default Lexical editor (`src/fields/defaultLexical.ts`), and the jobs config. Plugins (redirects, nested-docs for categories, SEO, form-builder, search) are set up in `src/plugins/index.ts`. Collection and field overrides for plugins live there too.
